@@ -320,6 +320,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
   <div class="summary-err" role="alert"></div>
   <div class="field" data-req><div class="choices"><label><input type="checkbox" name="confirm" value="כן">אני מאשר/ת שהפרטים בטופס מלאים ונכונים, ושבית הספר יכין את הקיר, החשמל והאינטרנט לפני מועד ההתקנה.</label></div><div class="error">כדי לשלוח צריך לסמן את האישור.</div></div>
   <div class="summary-err" id="sendErr" role="alert"></div>
+  <div class="info" id="sendWait" hidden>⏳ שולחים את הטופס ואת קובץ האקסל. זה יכול לקחת עד דקה וחצי. <b>נא לא לסגור את הדף</b> עד שתופיע הודעת "נשלח בהצלחה".</div>
   <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" id="send">שליחת הטופס ✓</button></div>
 </section>
 
@@ -546,7 +547,7 @@ document.getElementById('send').onclick=async()=>{
   const ref='MH-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
   const payload={_subject:`טופס תיאום התקנת MAXHUB – ${val('school')}, ${val('city')} (${ref})`,_cc:CC,_replyto:val('principal_email'),_template:'table',_captcha:'false','אסמכתא':ref};
   sections().forEach(x=>x.rows.forEach(r=>{payload[`${x.t} – ${r[0]}`]=r[1]}));
-  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='שולח...';
+  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='שולח... נא להמתין';const wait=document.getElementById('sendWait');wait.hidden=false;
   try{
     const fdata=new FormData();Object.entries(payload).forEach(([k,v])=>fdata.append(k,v));
     fdata.append('attachment',buildXlsx(ref,new Date().toLocaleString('he-IL')),`MAXHUB_${ref}.xlsx`);
@@ -561,7 +562,7 @@ document.getElementById('send').onclick=async()=>{
     const body=encodeURIComponent(`אסמכתא: ${ref}\n\n`+sections().map(x=>`== ${x.t} ==\n`+x.rows.map(r=>`${r[0]}: ${r[1]}`).join('\n')).join('\n\n'));
     err.innerHTML=`השליחה לא הצליחה, כנראה בגלל בעיית תקשורת. הפרטים שלכם שמורים.<br>נסו שוב בעוד רגע, או <a href="mailto:${MAIL_TO}?subject=${encodeURIComponent(payload._subject)}&body=${body}">שלחו את הטופס בדוא"ל</a>.`;
     err.classList.add('show');err.scrollIntoView({behavior:'smooth',block:'center'});
-  }finally{btn.disabled=false;btn.textContent='שליחת הטופס ✓'}
+  }finally{btn.disabled=false;btn.textContent='שליחת הטופס ✓';wait.hidden=true}
 };
 
 /* autosave */
