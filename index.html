@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טופס תיאום ציפיות לפני התקנת מסך MAXHUB | נס מטח</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#1a237e;--accent:#f7941e;--text:#222;--muted:#5b6572;--bg:#f6f8fb;--err:#c62828;--ok:#2e7d32;--warn:#fff4e5;--line:#d9dee7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:17px}
+header{background:var(--brand);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px}
+header img{height:44px;background:#fff;border-radius:6px;padding:3px}
+header h1{font-size:1.15rem;margin:0;font-weight:800}
+header small{display:block;font-weight:400;opacity:.85;font-size:.85rem}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(26,35,126,.08);padding:22px 20px;margin-bottom:16px}
+h2{color:var(--brand);margin:0 0 6px;font-size:1.35rem}
+.lead{color:var(--muted);margin:0 0 14px}
+.progress{margin:0 0 14px}
+.progress .bar{height:8px;background:#e3e7f0;border-radius:8px;overflow:hidden}
+.progress .bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.progress .lbl{font-size:.9rem;color:var(--muted);margin-top:4px}
+.step{display:none}.step.active{display:block}
+.field{margin:16px 0}
+.field>label,.field>.q{display:block;font-weight:600;margin-bottom:6px}
+.req{color:var(--err);margin-inline-start:3px}
+.opt{color:var(--muted);font-weight:400;font-size:.88rem}
+.hint{color:var(--muted);font-size:.9rem;margin:-2px 0 6px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=time],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(26,35,126,.15)}
+.invalid input,.invalid select,.invalid textarea{border-color:var(--err);background:#fff8f8}
+.invalid .choices{outline:1.5px solid var(--err);outline-offset:4px;border-radius:8px}
+.error{display:none;color:var(--err);font-size:.92rem;margin-top:5px;font-weight:600}
+.invalid .error{display:block}
+.valid input,.valid select{border-color:var(--ok)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:400;background:#fff}
+.choices label:has(input:checked){border-color:var(--brand);background:#eef0fb;font-weight:600}
+.choices input{accent-color:var(--brand);width:18px;height:18px;margin:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.info{background:#eef0fb;border-inline-start:4px solid var(--brand);padding:12px 14px;border-radius:8px;margin:10px 0}
+.warnbox{background:var(--warn);border-inline-start:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin:10px 0}
+.summary-err{display:none;background:#fdecea;border:1.5px solid var(--err);color:var(--err);border-radius:9px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.summary-err.show{display:block}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+button{font:inherit;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(.95)}
+.btn-secondary{background:#e8ebf3;color:var(--brand)}
+.btn-link{background:none;color:var(--brand);text-decoration:underline;padding:4px 0}
+button:disabled{opacity:.6;cursor:wait}
+.room{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:start;margin-bottom:10px}
+.room .num{font-weight:600;color:var(--brand)}
+.room button{padding:10px 12px;background:#fdecea;color:var(--err)}
+.teaser h2{font-size:1.6rem}
+.teaser p{margin:8px 0}
+.teaser ul{padding-inline-start:20px;margin:8px 0}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stages div{background:#eef0fb;border-radius:10px;padding:10px 6px;text-align:center;font-size:.9rem;font-weight:600;color:var(--brand)}
+.stages div b{display:block;font-size:1.3rem;color:var(--accent)}
+@media(max-width:560px){.stages{grid-template-columns:1fr 1fr}}
+table.rev{width:100%;border-collapse:collapse;font-size:.95rem}
+table.rev th{background:var(--brand);color:#fff;text-align:start;padding:8px 10px;font-weight:600}
+table.rev td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top}
+table.rev td:first-child{color:var(--muted);width:42%}
+.rev-sec{margin-bottom:16px}
+.rev-sec .edit{float:left;color:#fff;background:none;padding:0;text-decoration:underline;font-weight:400}
+.done{text-align:center}
+.done .check{font-size:3.2rem;color:var(--ok);line-height:1}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+@media print{header,.progress,.nav,footer,.no-print{display:none!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="ness-logo.jpg" alt="נס מטח">
+  <h1>טופס תיאום ציפיות לפני התקנת מסך MAXHUB<small>מחלקת פרויקטים ולוגיסטיקה – נס מטח</small></h1>
+</header>
+<main>
+<div class="progress" id="progress" hidden>
+  <div class="bar"><span id="pbar"></span></div>
+  <div class="lbl" id="plbl"></div>
+</div>
+
+<form id="f" novalidate autocomplete="on">
+<div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+
+<!-- 0: teaser -->
+<section class="step card teaser active" data-title="פתיחה">
+  <h2>לקוח יקר,</h2>
+  <p>אנו מברכים אתכם על רכישת <b>מסך מולטימדיה מתקדם</b> שיחליף את הלוח המחיק – צעד מבורך וקפיצה טכנולוגית משמעותית לבית הספר.</p>
+  <p>כדי שההובלה, האחסון, ההתקנה וההדרכה יתבצעו <b>ברצף אחד וללא תקלות</b>, עלינו לתאם ציפיות ולקבל מכם מראש כמה פרטים חשובים.</p>
+  <div class="stages"><div><b>1</b>הובלה</div><div><b>2</b>אחסון</div><div><b>3</b>התקנה</div><div><b>4</b>הדרכה</div></div>
+  <p>התהליך כולל כמה שלבים, וכל פספוס, בכל שלב שהוא, עלול לפגוע בחוויה שלכם ובתהליך כולו.</p>
+  <div class="info">
+    <b>מה צריך להכין לפני המילוי (כ-10 דקות):</b>
+    <ul>
+      <li>שם וטלפון נייד של נציג לתיאום ההובלה</li>
+      <li>שם וטלפון של מי שמוסמך לאשר ולחתום על מיקום וגובה המסך</li>
+      <li>החדרים והקומות שבהם יותקנו המסכים</li>
+      <li>מידע על הקיר: רוחב פנוי, סוג הקיר, נקודות חשמל ואינטרנט</li>
+    </ul>
+  </div>
+  <p>שדות המסומנים ב-<span class="req">*</span> הם שדות חובה. אי אפשר להתקדם לשלב הבא בלי למלא אותם. הפרטים נשמרים אוטומטית במכשיר, כך שאפשר לסגור ולחזור להמשיך.</p>
+  <p><b>לאחר מילוי מלא ומדויק של הטופס, הוא יועבר לשלב תיאום ההובלה אליכם.</b> תודה על שיתוף הפעולה!</p>
+  <div class="nav"><span></span><button type="button" class="btn-primary" data-next>מתחילים ←</button></div>
+</section>
+
+<!-- 1: school -->
+<section class="step card" data-title="פרטי בית הספר">
+  <h2>פרטי בית הספר</h2>
+  <p class="lead">כדי שנדע לאן להוביל ולמי לפנות.</p>
+  <div class="summary-err" role="alert"></div>
+  <div class="field" data-req><label for="school">שם בית הספר<span class="req">*</span></label><input id="school" name="school" type="text"><div class="error">נא לכתוב את שם בית הספר.</div></div>
+  <div class="row2">
+    <div class="field" data-req><label for="city">יישוב<span class="req">*</span></label><input id="city" name="city" type="text"><div class="error">נא לכתוב את שם היישוב.</div></div>
+    <div class="field" data-type="semel"><label for="semel">סמל מוסד <span class="opt">(רשות)</span></label><input id="semel" name="semel" type="text" inputmode="numeric" maxlength="6"><div class="error">סמל מוסד הוא 6 ספרות בדיוק. אם אינכם בטוחים, השאירו ריק.</div></div>
+  </div>
+  <div class="field" data-req><label for="address">כתובת מלאה להובלה<span class="req">*</span></label><div class="hint">רחוב, מספר ושער כניסה לרכב משא אם הוא שונה מהכניסה הראשית.</div><input id="address" name="address" type="text"><div class="error">נא לכתוב רחוב ומספר בית.</div></div>
+  <div class="row2">
+    <div class="field" data-req><label for="principal">שם המנהל/ת<span class="req">*</span></label><input id="principal" name="principal" type="text" autocomplete="name"><div class="error">נא לכתוב שם מלא.</div></div>
+    <div class="field" data-req data-type="phone"><label for="principal_phone">טלפון נייד של המנהל/ת<span class="req">*</span></label><input id="principal_phone" name="principal_phone" type="tel" inputmode="tel" placeholder="050-1234567"><div class="error">מספר נייד ישראלי: 10 ספרות שמתחילות ב-05, לדוגמה 050-1234567.</div></div>
+  </div>
+  <div class="field" data-req data-type="email"><label for="principal_email">דוא"ל של המנהל/ת<span class="req">*</span></label><div class="hint">לכתובת זו נחזור אם יהיו שאלות על הטופס.</div><input id="principal_email" name="principal_email" type="email" dir="ltr" autocomplete="email" placeholder="name@school.org.il"><div class="error">כתובת הדוא"ל לא תקינה. בדקו שיש בה @ ונקודה, לדוגמה name@school.org.il.</div></div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" data-next>הבא ←</button></div>
+</section>
+
+<!-- 2: delivery contact -->
+<section class="step card" data-title="איש קשר להובלה">
+  <h2>איש קשר לתיאום ההובלה</h2>
+  <p class="lead">המוביל יתקשר לנציג זה כדי לתאם את מועד ההגעה. הנציג יכול להיות מזכיר/ה, אב בית או ממונה מחשוב.</p>
+  <div class="summary-err" role="alert"></div>
+  <div class="field" data-req><label for="dc_name">שם<span class="req">*</span></label><input id="dc_name" name="dc_name" type="text"><div class="error">נא לכתוב את שם הנציג.</div></div>
+  <div class="field" data-req><span class="q">תפקיד<span class="req">*</span></span>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="dc_role" value="מזכיר/ה">מזכיר/ה</label>
+      <label><input type="radio" name="dc_role" value="אב בית">אב בית</label>
+      <label><input type="radio" name="dc_role" value="ממונה מחשוב">ממונה מחשוב</label>
+      <label><input type="radio" name="dc_role" value="אחר">אחר</label>
+    </div><div class="error">נא לבחור תפקיד.</div></div>
+  <div class="field" data-req data-show-if="dc_role=אחר"><label for="dc_role_other">פרטו את התפקיד<span class="req">*</span></label><input id="dc_role_other" name="dc_role_other" type="text"><div class="error">נא לכתוב את התפקיד.</div></div>
+  <div class="field" data-req data-type="phone"><label for="dc_phone">טלפון נייד<span class="req">*</span></label><input id="dc_phone" name="dc_phone" type="tel" inputmode="tel" placeholder="050-1234567"><div class="error">מספר נייד ישראלי: 10 ספרות שמתחילות ב-05, לדוגמה 050-1234567.</div></div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" data-next>הבא ←</button></div>
+</section>
+
+<!-- 3: height + signer -->
+<section class="step card" data-title="גובה המסך ומורשה חתימה">
+  <h2>גובה המסך ומורשה חתימה</h2>
+  <div class="info">ההחלטה על גובה המסך חשובה. תלמידים ניגשים ללוח, ותלמידי הכיתות הנמוכות צריכים לוח נמוך יותר מלוח רגיל. כדאי להקדיש מחשבה לגובה הרצוי, כי <b>קשה מאוד להנמיך מסך אחרי שהותקן</b>.<br>אנו ממליצים על <b>80 ס"מ מהרצפה</b>. צוות ההתקנה יבקש אישור חתום על הגובה שנבחר.</div>
+  <div class="summary-err" role="alert"></div>
+  <div class="field" data-req><span class="q">גובה ההתקנה המבוקש (מהרצפה)<span class="req">*</span></span>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="height" value="80 ס&quot;מ (מומלץ)">80 ס"מ (מומלץ)</label>
+      <label><input type="radio" name="height" value="אחר">גובה אחר</label>
+    </div><div class="error">נא לבחור גובה התקנה.</div></div>
+  <div class="field" data-req data-type="height" data-show-if="height=אחר"><label for="height_cm">גובה בסנטימטרים<span class="req">*</span></label><input id="height_cm" name="height_cm" type="number" inputmode="numeric" min="50" max="130"><div class="error">נא לכתוב מספר בין 50 ל-130 ס"מ.</div></div>
+  <h3 style="color:var(--brand);margin:22px 0 4px">מי מוסמך לאשר ולחתום על מיקום וגובה המסך?</h3>
+  <p class="hint">יכול להיות מזכיר/ה, אב בית, ממונה מחשוב או המנהל/ת. <button type="button" class="btn-link" id="copyPrincipal">זה המנהל/ת – העתק את הפרטים</button></p>
+  <div class="field" data-req><label for="sg_name">שם<span class="req">*</span></label><input id="sg_name" name="sg_name" type="text"><div class="error">נא לכתוב את שם מורשה החתימה.</div></div>
+  <div class="field" data-req><span class="q">תפקיד<span class="req">*</span></span>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="sg_role" value="מנהל/ת">מנהל/ת</label>
+      <label><input type="radio" name="sg_role" value="מזכיר/ה">מזכיר/ה</label>
+      <label><input type="radio" name="sg_role" value="אב בית">אב בית</label>
+      <label><input type="radio" name="sg_role" value="ממונה מחשוב">ממונה מחשוב</label>
+      <label><input type="radio" name="sg_role" value="אחר">אחר</label>
+    </div><div class="error">נא לבחור תפקיד.</div></div>
+  <div class="field" data-req data-show-if="sg_role=אחר"><label for="sg_role_other">פרטו את התפקיד<span class="req">*</span></label><input id="sg_role_other" name="sg_role_other" type="text"><div class="error">נא לכתוב את התפקיד.</div></div>
+  <div class="field" data-req data-type="phone"><label for="sg_phone">טלפון נייד<span class="req">*</span></label><input id="sg_phone" name="sg_phone" type="tel" inputmode="tel" placeholder="050-1234567"><div class="error">מספר נייד ישראלי: 10 ספרות שמתחילות ב-05, לדוגמה 050-1234567.</div></div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" data-next>הבא ←</button></div>
+</section>
+
+<!-- 4: delivery & storage -->
+<section class="step card" data-title="הובלה ואחסון">
+  <h2>הובלה ואחסון</h2>
+  <div class="info">השלב הראשון הוא הובלת המסכים לבית הספר, והוא <b>נפרד לגמרי מההתקנה</b>. מגיע מוביל שתפקידו רק להוביל, והוא צריך חדר לאחסון המסכים <b>בקומה 0, בלי מדרגות</b>.</div>
+  <div class="summary-err" role="alert"></div>
+  <div class="field" data-req><span class="q">אפשר לאחסן את המסכים בחדר בקומה 0, בלי מדרגות?<span class="req">*</span></span>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="storage" value="כן">כן</label>
+      <label><input type="radio" name="storage" value="לא">לא</label>
+    </div><div class="error">נא לבחור כן או לא.</div></div>
+  <div class="field" data-req data-show-if="storage=לא"><div class="warnbox">בלי חדר אחסון בקומה 0 המוביל לא יוכל לפרוק את המסכים. פרטו מה האפשרות אצלכם, ונחזור אליכם לתיאום.</div><label for="storage_notes">היכן אפשר לאחסן ואיך מגיעים לשם?<span class="req">*</span></label><textarea id="storage_notes" name="storage_notes"></textarea><div class="error">נא לפרט היכן אפשר לאחסן, למשל קומה, מעלית או מספר מדרגות.</div></div>
+  <div class="field" data-show-if="storage=כן"><label for="storage_room">באיזה חדר יאוחסנו המסכים? <span class="opt">(רשות)</span></label><input id="storage_room" name="storage_room" type="text"></div>
+  <div class="field" data-req><span class="q">ידוע לכם על קושי בגישה למוצר גבוה ורחב?<span class="req">*</span></span>
+    <div class="hint">לדוגמה: שער צר מדי, הגבלת גובה, מדרגות בכניסה, או בעיות בהובלות קודמות של מוצרים גדולים.</div>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="access" value="אין בעיה ידועה">אין בעיה ידועה</label>
+      <label><input type="radio" name="access" value="יש קושי">יש קושי</label>
+    </div><div class="error">נא לבחור אחת מהאפשרויות.</div></div>
+  <div class="field" data-req data-show-if="access=יש קושי"><label for="access_notes">תארו את הקושי<span class="req">*</span></label><textarea id="access_notes" name="access_notes"></textarea><div class="error">נא לתאר את הקושי, כדי שהמוביל יגיע עם הציוד המתאים.</div></div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" data-next>הבא ←</button></div>
+</section>
+
+<!-- 5: location -->
+<section class="step card" data-title="מיקום ההתקנה">
+  <h2>מיקום ההתקנה</h2>
+  <p class="lead">תיאום ההתקנה ייעשה אחרי שהטופס יושלם ויישלח למחלקת הפרויקטים בנס מטח.</p>
+  <div class="summary-err" role="alert"></div>
+  <div class="field"><span class="q">היכן יותקנו המסכים? (שורה לכל מסך)<span class="req">*</span></span>
+    <div class="hint">חובה למלא לפחות מסך אחד.</div>
+    <div id="rooms"></div>
+    <button type="button" class="btn-secondary" id="addRoom">+ הוספת מסך</button>
+  </div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" data-next>הבא ←</button></div>
+</section>
+
+<!-- 6: wall -->
+<section class="step card" data-title="הכנת הקיר">
+  <h2>הכנת הקיר, חשמל ואינטרנט</h2>
+  <div class="warnbox">המסך דורש קיר <b>ברוחב 4.5 מטר, פנוי מכל מכשול</b>. לוח ישן חייב להיות מפורק באחריות בית הספר, ויש להוריד תמונות – הקיר צריך להיות ריק לגמרי.<br>צוות ההתקנה <b>לא מבצע פירוקים</b>, כי זה לא בתחום האחריות וההכשרה שלו. אם הצוות יגיע וימצא קיר לא פנוי, <b>תחויבו על הגעת סרק</b> של הצוות.</div>
+  <p class="hint">אם יש כמה חדרים, ענו על המצב בכל החדרים. אם יש הבדל בין החדרים, פרטו בהערות.</p>
+  <div class="summary-err" role="alert"></div>
+  <div class="field" data-req><span class="q">יש קיר ברוחב 4.5 מטר ובגובה 1.20 מטר, פנוי מכל מכשול?<span class="req">*</span></span>
+    <div class="hint">אם יש ספק, מומלץ לשלוח תמונה של הקיר לאיש המכירות.</div>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="wall_free" value="כן">כן</label>
+      <label><input type="radio" name="wall_free" value="לא">לא</label>
+    </div><div class="error">נא לבחור כן או לא.</div></div>
+  <div class="field" data-req data-show-if="wall_free=לא"><label for="wall_free_notes">מה נמצא על הקיר, ומתי הוא יפונה?<span class="req">*</span></label><textarea id="wall_free_notes" name="wall_free_notes"></textarea><div class="error">נא לפרט מה צריך לפנות ומתי יפונה. ההתקנה תתואם רק אחרי שהקיר יהיה פנוי.</div></div>
+  <div class="field" data-req><span class="q">מאיזה סוג הקיר?<span class="req">*</span></span>
+    <div class="hint">הצעת המחיר ניתנה בהנחה שהקיר בנוי מבלוקים או מבטון. אם מדובר בקיר גבס או במבנה יביל, חובה להודיע מראש כדי להיערך להתקנה אחרת.</div>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="wall_type" value="בלוקים/בטון">בלוקים / בטון</label>
+      <label><input type="radio" name="wall_type" value="גבס">גבס</label>
+      <label><input type="radio" name="wall_type" value="מבנה יביל">מבנה יביל</label>
+      <label><input type="radio" name="wall_type" value="אחר">אחר</label>
+    </div><div class="error">נא לבחור את סוג הקיר.</div></div>
+  <div class="field" data-req data-show-if="wall_type=גבס|מבנה יביל|אחר"><div class="warnbox">בקיר כזה צריך להיערך להתקנה אחרת. תודה שעדכנתם מראש – נחזור אליכם לתיאום.</div><label for="wall_type_notes">פרטו את סוג הקיר ובאילו חדרים<span class="req">*</span></label><textarea id="wall_type_notes" name="wall_type_notes"></textarea><div class="error">נא לפרט את סוג הקיר.</div></div>
+  <div class="field" data-req><span class="q">יש 2 נקודות חשמל באזור קיר ההתקנה?<span class="req">*</span></span>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="power" value="כן">כן</label>
+      <label><input type="radio" name="power" value="לא">לא</label>
+    </div><div class="error">נא לבחור כן או לא.</div></div>
+  <div class="field" data-req data-show-if="power=לא"><label for="power_notes">פרטו את המצב ומתי יותקנו נקודות החשמל<span class="req">*</span></label><textarea id="power_notes" name="power_notes"></textarea><div class="error">נא לפרט. בלי 2 נקודות חשמל לא ניתן להפעיל את המסך.</div></div>
+  <div class="field" data-req><span class="q">יש נקודת אינטרנט פנויה באזור קיר ההתקנה?<span class="req">*</span></span>
+    <div class="hint">נקודה פנויה לגמרי, שלא משמשת מחשב אחר. אם הוחלט להוציא את המחשב הקיים מהכיתה והנקודה מתפנה – זה בסדר.</div>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="internet" value="כן">כן</label>
+      <label><input type="radio" name="internet" value="לא">לא</label>
+    </div><div class="error">נא לבחור כן או לא.</div></div>
+  <div class="field" data-req data-show-if="internet=לא"><label for="internet_notes">פרטו את המצב ומתי תהיה נקודה פנויה<span class="req">*</span></label><textarea id="internet_notes" name="internet_notes"></textarea><div class="error">נא לפרט. המסך צריך נקודת אינטרנט פנויה משלו.</div></div>
+  <div class="field"><label for="wall_notes">הערות נוספות על החדרים והקירות <span class="opt">(רשות)</span></label><textarea id="wall_notes" name="wall_notes"></textarea></div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" data-next>הבא ←</button></div>
+</section>
+
+<!-- 7: hours -->
+<section class="step card" data-title="מועדי ההתקנה">
+  <h2>מועדי ההתקנה</h2>
+  <div class="info">אנו מבקשים לאפשר התקנה בכל שעות היום, <b>מ-08:00 עד 16:00</b>. הגבלה בשעות ההתקנה תקשה על שיבוץ צוות פנוי ועלולה לדחות את מועד ההתקנה.</div>
+  <div class="summary-err" role="alert"></div>
+  <div class="field" data-req><span class="q">באילו שעות אפשר לתאם התקנה?<span class="req">*</span></span>
+    <div class="choices" role="radiogroup">
+      <label><input type="radio" name="hours" value="כל היום 08:00–16:00">כל היום, 08:00–16:00</label>
+      <label><input type="radio" name="hours" value="שעות מוגבלות">רק בשעות מסוימות</label>
+    </div><div class="error">נא לבחור אחת מהאפשרויות.</div></div>
+  <div data-show-if="hours=שעות מוגבלות">
+    <div class="row2">
+      <div class="field" data-req data-type="time"><label for="hours_from">משעה<span class="req">*</span></label><input id="hours_from" name="hours_from" type="time" min="07:00" max="18:00"><div class="error">נא לבחור שעת התחלה.</div></div>
+      <div class="field" data-req data-type="timeto"><label for="hours_to">עד שעה<span class="req">*</span></label><input id="hours_to" name="hours_to" type="time" min="07:00" max="18:00"><div class="error">שעת הסיום צריכה להיות מאוחרת משעת ההתחלה.</div></div>
+    </div>
+  </div>
+  <div class="field"><label for="hours_notes">ימים או תאריכים שאי אפשר להתקין בהם <span class="opt">(רשות)</span></label><textarea id="hours_notes" name="hours_notes" placeholder="לדוגמה: לא בימי שישי, לא בשבוע הבגרויות"></textarea></div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" data-next>לסיכום ←</button></div>
+</section>
+
+<!-- 8: review -->
+<section class="step card" data-title="סיכום ושליחה">
+  <h2>סיכום ושליחה</h2>
+  <p class="lead">בדקו שכל הפרטים נכונים. אפשר לחזור לכל חלק בלחיצה על "עריכה".</p>
+  <div id="review"></div>
+  <div class="summary-err" role="alert"></div>
+  <div class="field" data-req><div class="choices"><label><input type="checkbox" name="confirm" value="כן">אני מאשר/ת שהפרטים בטופס מלאים ונכונים, ושבית הספר יכין את הקיר, החשמל והאינטרנט לפני מועד ההתקנה.</label></div><div class="error">כדי לשלוח צריך לסמן את האישור.</div></div>
+  <div class="summary-err" id="sendErr" role="alert"></div>
+  <div class="nav"><button type="button" class="btn-secondary" data-prev>→ הקודם</button><button type="button" class="btn-primary" id="send">שליחת הטופס ✓</button></div>
+</section>
+
+<!-- 9: done -->
+<section class="step card done" data-title="נשלח">
+  <div class="check">✓</div>
+  <h2>הטופס נשלח בהצלחה!</h2>
+  <p>הכל עבר כסדרו. הטופס נשלח למחלקת הלוגיסטיקה בנס מטח, והשלב הבא הוא תיאום ההובלה. נציג שלנו יצור קשר עם איש הקשר שציינתם.</p>
+  <p class="hint">מספר אסמכתא: <b id="refNo"></b></p>
+  <div class="nav no-print" style="justify-content:center"><button type="button" class="btn-secondary" onclick="window.print()">הדפסת עותק לשמירה</button></div>
+  <div id="reviewDone" style="text-align:start;margin-top:16px"></div>
+</section>
+</form>
+</main>
+<footer>נס מטח – המפיץ הבלעדי של MAXHUB לחינוך</footer>
+
+<script>
+const ENDPOINT='https://formsubmit.co/ajax/roobi@ness-matach.co.il';
+const CC='shimonz@ness-matach.co.il,shlomi@Tres.co.il';
+const MAIL_TO='shimonz@ness-matach.co.il,roobi@ness-matach.co.il,shlomi@Tres.co.il';
+const STORE='maxhub-install-form-v1';
+const MAX_ROOMS=10;
+const f=document.getElementById('f');
+const steps=[...document.querySelectorAll('.step')];
+const LAST_INPUT_STEP=steps.length-2;
+let cur=0;
+
+const digits=s=>s.replace(/\D/g,'').replace(/^972/,'0');
+const V={
+  phone:v=>/^05\d{8}$/.test(digits(v)),
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  semel:v=>v.trim()===''||/^\d{6}$/.test(v.trim()),
+  height:v=>+v>=50&&+v<=130,
+  time:v=>!!v,
+  timeto:v=>!!v&&v>(f.hours_from.value||'')
+};
+
+function shown(el){
+  for(let e=el;e&&e!==f;e=e.parentElement){
+    if(e.dataset&&e.dataset.showIf){
+      const[n,vals]=e.dataset.showIf.split('=');
+      const c=f.querySelector(`[name="${n}"]:checked`);
+      if(!c||!vals.split('|').includes(c.value))return false;
+    }
+  }
+  return true;
+}
+function applyConditions(){
+  document.querySelectorAll('[data-show-if]').forEach(el=>el.hidden=!shown(el));
+}
+function fieldValue(fd){
+  const inp=fd.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');
+  const radios=fd.querySelectorAll('input[type=radio],input[type=checkbox]');
+  if(radios.length)return[...radios].some(r=>r.checked)?'x':'';
+  return inp?inp.value:'';
+}
+function checkField(fd){
+  if(!shown(fd)){fd.classList.remove('invalid','valid');return true}
+  const v=fieldValue(fd);const t=fd.dataset.type;
+  let ok=true;
+  if(fd.hasAttribute('data-req')&&!String(v).trim())ok=false;
+  else if(t&&String(v).trim()&&V[t]&&!V[t](v))ok=false;
+  else if(t&&V[t]&&fd.hasAttribute('data-req')&&!V[t](v))ok=false;
+  fd.classList.toggle('invalid',!ok);
+  fd.classList.toggle('valid',ok&&!!String(v).trim()&&!fd.querySelector('[type=radio],[type=checkbox]'));
+  fd.querySelectorAll('input,select,textarea').forEach(i=>i.setAttribute('aria-invalid',!ok));
+  return ok;
+}
+function checkStep(i){
+  const s=steps[i];
+  const fields=[...s.querySelectorAll('.field')].filter(fd=>fd.hasAttribute('data-req')||fd.dataset.type);
+  const bad=fields.filter(fd=>!checkField(fd));
+  const box=s.querySelector('.summary-err');
+  if(box){
+    if(bad.length){
+      const names=bad.map(fd=>(fd.querySelector('label,.q')||{}).textContent||'').map(t=>t.replace(/\*|\(רשות\)/g,'').trim()).filter(Boolean);
+      box.innerHTML='<span>יש להשלים או לתקן '+(bad.length===1?'שדה אחד':bad.length+' שדות')+' לפני שממשיכים:</span><br>'+names.map(n=>'• '+n).join('<br>');
+      box.classList.add('show');
+    }else box.classList.remove('show');
+  }
+  if(bad.length){
+    bad[0].scrollIntoView({behavior:'smooth',block:'center'});
+    const inp=bad[0].querySelector('input,select,textarea');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),300);
+  }
+  return!bad.length;
+}
+function show(i){
+  steps[cur].classList.remove('active');cur=i;steps[cur].classList.add('active');
+  const p=document.getElementById('progress');
+  p.hidden=(cur===0||cur===steps.length-1);
+  const total=LAST_INPUT_STEP+1;
+  document.getElementById('pbar').style.width=(cur/(total-1)*100)+'%';
+  document.getElementById('plbl').textContent=`שלב ${cur} מתוך ${total-1}: ${steps[cur].dataset.title}`;
+  if(cur===LAST_INPUT_STEP)document.getElementById('review').innerHTML=buildReview(true);
+  window.scrollTo({top:0,behavior:'smooth'});
+  save();
+}
+f.addEventListener('click',e=>{
+  if(e.target.matches('[data-next]')){if(cur===0||checkStep(cur))show(cur+1)}
+  if(e.target.matches('[data-prev]'))show(cur-1);
+  if(e.target.matches('[data-goto]'))show(+e.target.dataset.goto);
+});
+f.addEventListener('input',e=>{
+  const fd=e.target.closest('.field');
+  applyConditions();
+  if(fd&&(fd.classList.contains('invalid')||e.target.type==='radio'||e.target.type==='checkbox'))checkField(fd);
+  if(e.target.name==='hours_from'){const t=f.querySelector('[data-type=timeto]');if(t.classList.contains('invalid'))checkField(t)}
+  const box=steps[cur].querySelector('.summary-err');
+  if(box&&box.classList.contains('show')&&!steps[cur].querySelector('.field.invalid'))box.classList.remove('show');
+  save();
+});
+f.addEventListener('focusout',e=>{
+  const fd=e.target.closest('.field');
+  if(fd&&e.target.value&&e.target.type!=='radio'&&e.target.type!=='checkbox'){
+    if(fd.dataset.type==='phone'&&V.phone(e.target.value)){const d=digits(e.target.value);e.target.value=d.slice(0,3)+'-'+d.slice(3)}
+    if(e.relatedTarget&&e.relatedTarget.tagName==='BUTTON')return;
+    setTimeout(()=>checkField(fd),250);
+  }
+});
+
+/* rooms */
+const roomsEl=document.getElementById('rooms');
+function addRoom(room='',floor=''){
+  const n=roomsEl.children.length+1;
+  const d=document.createElement('div');d.className='room';
+  d.innerHTML=`<div class="field" style="margin:0" ${n===1?'data-req':'data-pair'}><label>מסך ${n} – חדר / כיתה${n===1?'<span class="req">*</span>':''}</label><input type="text" name="room_${n}" placeholder="לדוגמה: כיתה ג'2"><div class="error">נא לכתוב שם או מספר של החדר.</div></div>
+  <div class="field" style="margin:0" ${n===1?'data-req':'data-pair'}><label>קומה${n===1?'<span class="req">*</span>':''}</label><input type="text" name="floor_${n}" inputmode="numeric" placeholder="לדוגמה: 0, 1, 2"><div class="error">נא לכתוב את הקומה.</div></div>
+  <div style="padding-top:31px">${n>1?'<button type="button" title="הסרה" aria-label="הסרת מסך">✕</button>':''}</div>`;
+  roomsEl.appendChild(d);
+  d.querySelector('[name^=room_]').value=room;d.querySelector('[name^=floor_]').value=floor;
+  const b=d.querySelector('button');if(b)b.onclick=()=>{d.remove();renumber();save()};
+  document.getElementById('addRoom').hidden=roomsEl.children.length>=MAX_ROOMS;
+}
+function renumber(){
+  const data=getRooms(true);roomsEl.innerHTML='';
+  (data.length?data:[{room:'',floor:''}]).forEach(r=>addRoom(r.room,r.floor));
+}
+function getRooms(all){
+  return[...roomsEl.children].map(d=>({room:d.querySelector('[name^=room_]').value.trim(),floor:d.querySelector('[name^=floor_]').value.trim()})).filter(r=>all||r.room||r.floor);
+}
+document.getElementById('addRoom').onclick=()=>{addRoom();save();roomsEl.lastChild.querySelector('input').focus()};
+/* extra rooms: room and floor must come together */
+const origCheckStep=checkStep;
+checkStep=function(i){
+  if(steps[i].contains(roomsEl)){
+    [...roomsEl.children].forEach(d=>{
+      const fs=d.querySelectorAll('[data-pair]');if(!fs.length)return;
+      const a=fs[0].querySelector('input').value.trim(),b=fs[1].querySelector('input').value.trim();
+      fs.forEach(x=>x.toggleAttribute('data-req',!!(a||b)));
+    });
+  }
+  return origCheckStep(i);
+};
+
+document.getElementById('copyPrincipal').onclick=()=>{
+  f.sg_name.value=f.principal.value;f.sg_phone.value=f.principal_phone.value;
+  f.querySelector('[name=sg_role][value="מנהל/ת"]').checked=true;
+  f.dispatchEvent(new Event('input'));
+  steps[cur].querySelectorAll('.field').forEach(fd=>{if(fieldValue(fd))checkField(fd)});
+  save();
+};
+
+/* data & review */
+const val=n=>{const c=f.querySelector(`[name="${n}"]:checked`);if(c)return c.value;const e=f.elements[n];return e&&e.value?e.value.trim():''};
+const role=p=>val(p+'_role')==='אחר'?val(p+'_role_other'):val(p+'_role');
+function sections(){
+  const rooms=getRooms().map((r,i)=>[`מסך ${i+1}`,`${r.room}, קומה ${r.floor}`]);
+  const yn=(n,notes)=>val(n)+(val(n)==='לא'&&val(notes)?` – ${val(notes)}`:'');
+  return[
+    {t:'פרטי בית הספר',s:1,rows:[['שם בית הספר',val('school')],['יישוב',val('city')],['סמל מוסד',val('semel')],['כתובת להובלה',val('address')],['מנהל/ת',val('principal')],['טלפון המנהל/ת',val('principal_phone')],['דוא"ל המנהל/ת',val('principal_email')]]},
+    {t:'איש קשר לתיאום ההובלה',s:2,rows:[['שם',val('dc_name')],['תפקיד',role('dc')],['נייד',val('dc_phone')]]},
+    {t:'גובה המסך ומורשה חתימה',s:3,rows:[['גובה התקנה מהרצפה',val('height')==='אחר'?val('height_cm')+' ס"מ':val('height')],['מורשה חתימה',val('sg_name')],['תפקיד',role('sg')],['נייד',val('sg_phone')]]},
+    {t:'הובלה ואחסון',s:4,rows:[['אחסון בקומה 0 בלי מדרגות',yn('storage','storage_notes')],['חדר האחסון',val('storage')==='כן'?val('storage_room'):''],['קושי בגישה',val('access')+(val('access_notes')&&val('access')==='יש קושי'?` – ${val('access_notes')}`:'')]]},
+    {t:'מיקום ההתקנה',s:5,rows:[['מספר מסכים',String(getRooms().length)],...rooms]},
+    {t:'הכנת הקיר, חשמל ואינטרנט',s:6,rows:[['קיר פנוי (רוחב 4.5 מ\', גובה 1.20 מ\')',yn('wall_free','wall_free_notes')],['סוג הקיר',val('wall_type')+(val('wall_type')!=='בלוקים/בטון'&&val('wall_type_notes')?` – ${val('wall_type_notes')}`:'')],['2 נקודות חשמל',yn('power','power_notes')],['נקודת אינטרנט פנויה',yn('internet','internet_notes')],['הערות',val('wall_notes')]]},
+    {t:'מועדי ההתקנה',s:7,rows:[['שעות אפשריות',val('hours')==='שעות מוגבלות'?`רק מ-${val('hours_from')} עד ${val('hours_to')}`:val('hours')],['ימים או תאריכים חסומים',val('hours_notes')]]}
+  ].map(x=>({...x,rows:x.rows.filter(r=>r[1])}));
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildReview(edit){
+  return sections().map(x=>`<div class="rev-sec"><table class="rev"><tr><th colspan="2">${esc(x.t)}${edit?` <button type="button" class="edit" data-goto="${x.s}">עריכה</button>`:''}</th></tr>${x.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`).join('');
+}
+
+/* send */
+document.getElementById('send').onclick=async()=>{
+  const err=document.getElementById('sendErr');err.classList.remove('show');
+  for(let i=1;i<LAST_INPUT_STEP;i++){if(!checkStep(i)){show(i);checkStep(i);return}}
+  if(!checkStep(LAST_INPUT_STEP))return;
+  if(f._honey.value)return;
+  const ref='MH-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const payload={_subject:`טופס תיאום התקנת MAXHUB – ${val('school')}, ${val('city')} (${ref})`,_cc:CC,_replyto:val('principal_email'),_template:'table',_captcha:'false','אסמכתא':ref};
+  sections().forEach(x=>x.rows.forEach(r=>{payload[`${x.t} – ${r[0]}`]=r[1]}));
+  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='שולח...';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    document.getElementById('refNo').textContent=ref;
+    document.getElementById('reviewDone').innerHTML=buildReview(false);
+    localStorage.removeItem(STORE);
+    show(steps.length-1);
+  }catch(e){
+    const body=encodeURIComponent(`אסמכתא: ${ref}\n\n`+sections().map(x=>`== ${x.t} ==\n`+x.rows.map(r=>`${r[0]}: ${r[1]}`).join('\n')).join('\n\n'));
+    err.innerHTML=`השליחה לא הצליחה, כנראה בגלל בעיית תקשורת. הפרטים שלכם שמורים.<br>נסו שוב בעוד רגע, או <a href="mailto:${MAIL_TO}?subject=${encodeURIComponent(payload._subject)}&body=${body}">שלחו את הטופס בדוא"ל</a>.`;
+    err.classList.add('show');err.scrollIntoView({behavior:'smooth',block:'center'});
+  }finally{btn.disabled=false;btn.textContent='שליחת הטופס ✓'}
+};
+
+/* autosave */
+function save(){
+  const d={cur,rooms:getRooms(true),v:{}};
+  [...f.elements].forEach(e=>{if(!e.name||e.name.startsWith('_')||/^(room|floor)_/.test(e.name))return;if(e.type==='radio'||e.type==='checkbox'){if(e.checked)d.v[e.name]=e.value}else d.v[e.name]=e.value});
+  try{localStorage.setItem(STORE,JSON.stringify(d))}catch(_){}
+}
+function load(){
+  let d;try{d=JSON.parse(localStorage.getItem(STORE))}catch(_){}
+  if(!d){addRoom();applyConditions();return}
+  Object.entries(d.v||{}).forEach(([n,v])=>{f.querySelectorAll(`[name="${n}"]`).forEach(e=>{if(e.type==='radio'||e.type==='checkbox')e.checked=e.value===v;else e.value=v})});
+  (d.rooms&&d.rooms.length?d.rooms:[{}]).forEach(r=>addRoom(r.room||'',r.floor||''));
+  applyConditions();
+  if(d.cur>0&&d.cur<steps.length-1)show(d.cur);
+}
+load();
+</script>
+</body>
+</html>
