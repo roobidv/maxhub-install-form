@@ -356,7 +356,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
 <footer>נס מטח – המפיץ הבלעדי של MAXHUB לחינוך</footer>
 
 <script>
-const ENDPOINT='https://formsubmit.co/ajax/roobi@ness-matach.co.il';
+const ENDPOINT='https://formsubmit.co/roobi@ness-matach.co.il';
 const CC='shimonz@ness-matach.co.il,shlomi@Tres.co.il';
 const MAIL_TO='shimonz@ness-matach.co.il,roobi@ness-matach.co.il,shlomi@Tres.co.il';
 const STORE='maxhub-install-form-v1';
@@ -563,15 +563,14 @@ document.getElementById('send').onclick=async()=>{
   if(!checkStep(LAST_INPUT_STEP))return;
   if(f._honey.value)return;
   const ref='MH-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  const payload={_subject:`טופס תיאום התקנת MAXHUB – ${val('school')}, ${val('city')} (${ref})`,_cc:CC,_replyto:val('principal_email'),_template:'table',_captcha:'false','אסמכתא':ref};
+  const payload={_subject:`טופס תיאום התקנת MAXHUB – ${val('school')}, ${val('city')} (${ref})`,_cc:CC,_replyto:val('principal_email'),_template:'table',_captcha:'false',_next:location.origin+location.pathname+'?sent=1','אסמכתא':ref};
   sections().forEach(x=>x.rows.forEach(r=>{payload[`${x.t} – ${r[0]}`]=r[1]}));
   const btn=document.getElementById('send');btn.disabled=true;btn.textContent='שולח... נא להמתין';const wait=document.getElementById('sendWait');wait.hidden=false;
   try{
     const fdata=new FormData();Object.entries(payload).forEach(([k,v])=>fdata.append(k,v));
     fdata.append('attachment',buildXlsx(ref,new Date().toLocaleString('he-IL')),`MAXHUB_${ref}.xlsx`);
-    const r=await fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:fdata});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    const r=await fetch(ENDPOINT,{method:'POST',body:fdata});
+    if(!r.ok||!r.url.includes('sent=1'))throw new Error(r.status);
     document.getElementById('refNo').textContent=ref;
     document.getElementById('reviewDone').innerHTML=buildReview(false);
     localStorage.removeItem(STORE);
